@@ -109,13 +109,6 @@ h3 { font-size: 1.65rem; line-height: 1.12; letter-spacing: -.028em; }
 .compare-choice { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid #c9bba2; padding: .5rem .66rem; font-size: .875rem; font-weight: 625; cursor: pointer; line-height: 1.25; }
 .compare-choice:has(input:checked) { border-color: #814c3e; color: #642d24; background: #f3e5da; }
 .compare-choice input { margin: 0; width: .95rem; height: .95rem; flex: 0 0 auto; accent-color: var(--rust); }
-.switch-label { display: flex; align-items: center; gap: .55rem; flex-shrink: 0; font-size: .875rem; font-weight: 650; cursor: pointer; line-height: 1.25; min-height: 2.5rem; }
-.switch-label input { position: absolute; opacity: 0; }
-.switch-track { display: block; width: 2.1rem; height: 1.2rem; padding: .14rem; border-radius: 1rem; background: #867965; }
-.switch-track::before { content: ""; display: block; background: #fff8ec; width: .92rem; height: .92rem; border-radius: 50%; transition: transform .16s ease; }
-.switch-label input:checked + .switch-track { background: var(--rust); }
-.switch-label input:checked + .switch-track::before { transform: translateX(.89rem); }
-.switch-label input:focus-visible + .switch-track { outline: 2px solid var(--rust); outline-offset: 3px; }
 .compare-status { margin-block: .8rem .5rem; }
 .table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
 .comparison-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .91rem; line-height: 1.45; }
@@ -212,7 +205,6 @@ h3 { font-size: 1.65rem; line-height: 1.12; letter-spacing: -.028em; }
   .purpose, .package-grid { grid-template-columns: 1fr; }
   .package-card { padding: 1rem; }
   .compare-top { flex-wrap: wrap; }
-  .switch-label { min-height: 1.8rem; }
   .team-grid article { padding: .9rem; }
   .hero-actions { gap: .5rem; }
   .hero-actions .button { padding-inline: .75rem; }
@@ -224,4 +216,3 @@ h3 { font-size: 1.65rem; line-height: 1.12; letter-spacing: -.028em; }
 
 .comparison-table tr > :first-child { position: sticky; left: 0; z-index: 1; background: #fbf6ec; }
 .comparison-table thead tr > :first-child { background: #ede2ce; }
-.switch-label:has(input:disabled) { opacity: .68; cursor: default; }

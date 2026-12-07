@@ -70,7 +70,6 @@ const benefitRows = [
 const packageGrid = document.querySelector('#package-grid');
 const compare = document.querySelector('#compare');
 const compareChoices = document.querySelector('#compare-choices');
-const differences = document.querySelector('#differences');
 const compareStatus = document.querySelector('#compare-status');
 const tableScroll = document.querySelector('#table-scroll');
 const form = document.querySelector('#interest-form');
@@ -107,7 +106,6 @@ function renderPackages() {
 function updateComparison() {
   const activeIds = new Set([...compareChoices.querySelectorAll('input:checked')].map(input => input.value));
   const selected = packages.filter(offer => activeIds.has(offer.id));
-  differences.disabled = selected.length < 2;
   tableScroll.hidden = selected.length === 0;
   if (!selected.length) {
     compareStatus.textContent = 'Select a level to view its benefits, or select two or more to compare.';
@@ -115,11 +113,9 @@ function updateComparison() {
     return;
   }
 
-  const filtered = differences.checked && !differences.disabled;
-  const rows = benefitRows.filter(([, benefit]) => !filtered || new Set(selected.map(benefit)).size > 1);
   compareStatus.textContent = selected.length === 1
     ? 'Showing 1 package. Select another to compare.'
-    : `Comparing ${selected.length} packages${filtered ? ' · shared benefits hidden' : ''}.`;
+    : `Comparing ${selected.length} packages.`;
 
   tableScroll.innerHTML = `
     <table class="comparison-table">
@@ -129,7 +125,7 @@ function updateComparison() {
           `<th scope="col">${offer.shortTitle}<br>${offer.contribution}</th>`).join('')}</tr>
       </thead>
       <tbody>
-        ${rows.map(([label, benefit]) => `
+        ${benefitRows.map(([label, benefit]) => `
           <tr><th scope="row">${label}</th>${selected.map(offer => {
             const value = benefit(offer);
             return value ? `<td>${value}</td>` : '<td class="unavailable"><span aria-hidden="true">—</span><span class="sr-only">Outside this proposed package</span></td>';
@@ -175,7 +171,6 @@ compare.hidden = false;
 form.hidden = false;
 
 compareChoices.addEventListener('change', updateComparison);
-differences.addEventListener('change', updateComparison);
 packageGrid.addEventListener('click', event => {
   const link = event.target.closest('[data-package]');
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
