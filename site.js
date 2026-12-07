@@ -154,7 +154,7 @@ function makeEnquiry() {
   const subject = 'Jekyll & Hyde sponsorship enquiry';
   const body = [
     'Hi Matt,', '',
-    'I’d like to discuss sponsorship for Dreamcraft’s Jekyll & Hyde.', '',
+    'I’d like to discuss sponsorship for DreamCraft Pictures’ Jekyll & Hyde.', '',
     `Name: ${name}`,
     organisation && `Organisation: ${organisation}`,
     `Package or contribution: ${contribution}`,
